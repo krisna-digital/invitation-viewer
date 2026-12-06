@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { submitRsvp } from '@/services/invitation.js';
 
+const CODE = { yes: 'hadir', no: 'tidak', maybe: 'ragu' };
 export default function Rsvp({ data, slug, guest, preview }) {
   const [f, setF] = useState({ name: guest, attending: 'yes', guests: 1, message: '' });
   const [state, setState] = useState({ busy: false, done: false, error: '' });
@@ -12,7 +13,7 @@ export default function Rsvp({ data, slug, guest, preview }) {
     if (preview) return setState({ busy: false, done: false, error: 'Mode preview: RSVP tidak dikirim.' });
     setState({ busy: true, done: false, error: '' });
     try {
-      await submitRsvp({ event: slug, name: f.name, attending: f.attending === 'yes', guests: Number(f.guests), message: f.message });
+      await submitRsvp({ event: slug, name: f.name, response: CODE[f.attending], guests: Number(f.guests), message: f.message });
       setState({ busy: false, done: true, error: '' });
     } catch (err) { setState({ busy: false, done: false, error: err.message }); }
   }
@@ -20,8 +21,9 @@ export default function Rsvp({ data, slug, guest, preview }) {
   return (
     <form data-reveal onSubmit={send} className="card grid w-full gap-3 text-left text-sm">
       <label className="grid gap-1">{data.nameLabel}<input className="field" required maxLength={100} value={f.name} onChange={set('name')} /></label>
-      <label className="grid gap-1">{data.attendLabel}<select className="field" value={f.attending} onChange={set('attending')}><option value="yes">{data.yes}</option><option value="no">{data.no}</option></select></label>
-      {f.attending === 'yes' && <label className="grid gap-1">{data.countLabel}<select className="field" value={f.guests} onChange={set('guests')}>{Array.from({ length: Math.min(20, Math.max(1, data.maxGuests)) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}
+      <label className="grid gap-1">{data.attendLabel}<select className="field" value={f.attending} onChange={set('attending')}>
+        <option value="yes">{data.yes}</option><option value="no">{data.no}</option>{data.maybe && <option value="maybe">{data.maybe}</option>}</select></label>
+      {f.attending === 'yes' && <label className="grid gap-1">{data.countLabel}<select className="field" value={f.guests} onChange={set('guests')}>{Array.from({ length: Math.min(20, Math.max(1, data.maxGuests || 5)) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}
       <label className="grid gap-1">{data.messageLabel}<textarea className="field" rows={3} maxLength={500} value={f.message} onChange={set('message')} /></label>
       {state.error && <p role="alert" className="text-red-600">{state.error}</p>}
       <motion.button whileTap={{ scale: 0.97 }} className="btn btn-solid" disabled={state.busy}>{state.busy ? 'Mengirim…' : data.submit}</motion.button>
