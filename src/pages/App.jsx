@@ -10,6 +10,27 @@ const slug = params.get('event')?.trim() ?? '';
 const guest = (params.get('to') ?? '').trim().slice(0, 100);
 const isPreview = params.get('preview') === '1';
 
+// Normalisasi ringan agar konfigurasi lama/tidak lengkap tetap bisa dirender.
+function normalizeConfig(c) {
+  if (!c || typeof c !== 'object') return c;
+  const sections = Array.isArray(c.sections) ? c.sections.map((s) => ({
+    ...s,
+    style: s?.style && typeof s.style === 'object' ? s.style : {},
+    data: s?.data && typeof s.data === 'object' ? s.data : {},
+    animation: s?.animation && typeof s.animation === 'object' ? s.animation : { type: 'none', duration: 1, delay: 0, stagger: 0 },
+    elements: Array.isArray(s?.elements) ? s.elements : [],
+    ornaments: Array.isArray(s?.ornaments) ? s.ornaments : [],
+  })) : [];
+  return {
+    ...c,
+    theme: c.theme && typeof c.theme === 'object' ? c.theme : {},
+    opening: c.opening && typeof c.opening === 'object' ? c.opening : {},
+    music: c.music && typeof c.music === 'object' ? c.music : {},
+    settings: c.settings && typeof c.settings === 'object' ? c.settings : {},
+    sections,
+  };
+}
+
 const Notice = ({ title, text, retry }) => (
   <main className="grid min-h-svh place-items-center px-6 text-center text-stone-700">
     <div><h1 className="font-serif text-3xl">{title}</h1><p className="mt-3 text-sm">{text}</p>{retry && <button className="btn btn-outline mt-6" onClick={retry}>Coba lagi</button>}</div>
@@ -23,8 +44,9 @@ function Public() {
     const ac = new AbortController();
     setState({ loading: true });
     getInvitation(slug, ac.signal).then((d) => {
-      if (validateConfig(d.config).length) throw new Error('Data undangan tidak valid');
-      document.title = d.title; setState({ data: d });
+      const errors = validateConfig(d.config);
+      if (errors.length) throw new Error(errors[0] || 'Data undangan tidak valid');
+      document.title = d.title; setState({ data: { ...d, config: normalizeConfig(d.config) } });
     }).catch((e) => e.name !== 'AbortError' && setState({ error: e }));
     return () => ac.abort();
   }, [attempt]);
@@ -36,8 +58,8 @@ function Public() {
 }
 
 function Preview() {
-  const { msg, select } = usePreview(true);
-  if (!msg) return <Notice title="Preview" text="Menunggu data dari Editor…" />;
-  return <Invitation key={msg.nonce} config={msg.config} guest={msg.guest} preview={!msg.live} showOpening={msg.live} selectedId={msg.selectedId} onSelect={msg.live ? undefined : select} />;
+  const { msg, error, select } = usePreview(true);
+  if (!msg) return <Notice title="Preview" text={error || 'Menunggu data dari Editor…'} />;
+  return <Invitation key={msg.nonce} config={normalizeConfig(msg.config)} guest={msg.guest} preview={!msg.live} showOpening={msg.live} selectedId={msg.selectedId} onSelect={msg.live ? undefined : select} />;
 }
 export default function App() { return isPreview ? <Preview /> : <Public />; }
