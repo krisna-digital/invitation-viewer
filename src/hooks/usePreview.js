@@ -10,6 +10,7 @@ const EDITOR =
 
 export function usePreview(enabled) {
   const [msg, setMsg] = useState(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!enabled || window.parent === window) return;
@@ -22,17 +23,16 @@ export function usePreview(enabled) {
         type: e.data?.type,
       });
 
-      if (e.origin !== EDITOR) {
-        console.warn('[KD PREVIEW] Ditolak: origin tidak cocok');
-        return;
-      }
-
-      if (e.source !== window.parent) {
-        console.warn('[KD PREVIEW] Ditolak: source bukan parent');
-        return;
-      }
-
+      // Abaikan pesan dari origin lain (mis. ekstensi browser), tapi jangan diam jika
+      // pesan jelas dari parent/editor dengan tipe yang kita kenal.
+      if (e.source !== window.parent) return;
       if (e.data?.type !== 'kd:config') return;
+      if (e.origin !== EDITOR) {
+        const err = `Origin editor tidak cocok (${e.origin} != ${EDITOR}). Set VITE_EDITOR_ORIGIN.`;
+        console.warn('[KD PREVIEW] Ditolak:', err);
+        setError(err);
+        return;
+      }
 
       const errors = validateConfig(e.data.config);
 
@@ -40,10 +40,12 @@ export function usePreview(enabled) {
 
       if (errors.length) {
         console.error('[KD PREVIEW] KONFIGURASI DITOLAK:', errors);
+        setError(`Konfigurasi tidak valid: ${errors[0]}`);
         return;
       }
 
       console.log('[KD PREVIEW] KONFIGURASI DITERIMA');
+      setError('');
       setMsg(e.data);
     };
 
@@ -67,5 +69,5 @@ export function usePreview(enabled) {
       EDITOR
     );
 
-  return { msg, select };
+  return { msg, error, select };
 }
