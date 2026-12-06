@@ -75,7 +75,7 @@ function Lightbox({ items, index, setIndex }) {
 
 export default function Gallery({ data }) {
   const [open, setOpen] = useState(null);
-  const photos = data.images.filter((i) => i.src);
+  const photos = (Array.isArray(data.images) ? data.images : []).filter((i) => i?.src);
   const video = data.videoSrc ? [{ video: true, src: data.videoSrc, poster: data.videoPoster }] : [];
   const items = [...photos, ...video];
   if (!items.length) return null;
