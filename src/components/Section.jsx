@@ -44,19 +44,25 @@ function Body({ section, onReady, ...ctx }) {
 export default function Section({ section, index, active, selected, onSelect, ...ctx }) {
   const ref = useRef(null);
   const s = section.style;
+  const footer = section.type === 'closing';
   const [ready, setReady] = useState(0);
   useSectionAnimation(ref, section, active, ready);
-  const bg = s.bgType === 'color' ? { background: s.bg }
+  // Footer (Matur Suksma / Krisna Digital): hitam, teks putih, lebih ringkas.
+  const bg = footer ? { background: '#000000' }
+    : s.bgType === 'color' ? { background: s.bg }
     : s.bgType === 'gradient' ? { background: `linear-gradient(${s.gradientAngle}deg, ${s.gradientFrom}, ${s.gradientTo})` }
     : s.bgType === 'image' && s.bgImage ? { backgroundImage: `url(${JSON.stringify(s.bgImage)})`, backgroundColor: s.bg } : null;
   return (
     <section ref={ref} id={section.id} className={`sec ${selected ? 'selected' : ''}`} onClickCapture={onSelect}
-      style={{ minHeight: s.minHeight ? `${s.minHeight}svh` : undefined, paddingBlock: s.paddingY, justifyContent: { top: 'flex-start', center: 'center', bottom: 'flex-end' }[s.vAlign],
-        color: s.textColor || undefined, '--heading': s.headingColor || 'var(--primary)', border: s.borderWidth ? `${s.borderWidth}px solid ${s.borderColor}` : undefined }}>
-      {bg && <div className="sec-bg" style={{ ...bg, opacity: s.opacity }} aria-hidden="true" />}
+      style={{ minHeight: footer ? undefined : (s.minHeight ? `${s.minHeight}svh` : undefined),
+        paddingBlock: footer ? Math.min(Number(s.paddingY) || 40, 36) : s.paddingY,
+        justifyContent: { top: 'flex-start', center: 'center', bottom: 'flex-end' }[s.vAlign],
+        color: footer ? '#ffffff' : (s.textColor || undefined), '--heading': footer ? '#ffffff' : (s.headingColor || 'var(--primary)'),
+        border: s.borderWidth ? `${s.borderWidth}px solid ${s.borderColor}` : undefined }}>
+      {bg && <div className="sec-bg" style={{ ...bg, opacity: footer ? 1 : s.opacity }} aria-hidden="true" />}
       {s.overlayOpacity > 0 && <div className="sec-overlay" style={{ background: s.overlayColor, opacity: s.overlayOpacity }} aria-hidden="true" />}
       {section.ornaments.map((o) => <Ornament key={o.id} o={o} color={s.ornamentColor || 'var(--accent)'} />)}
-      <div className="sec-inner" style={{ gap: s.gap, textAlign: s.align, alignItems: 'stretch' }}>
+      <div className="sec-inner" style={{ gap: footer ? Math.min(Number(s.gap) || 12, 10) : s.gap, textAlign: s.align, alignItems: 'stretch' }}>
         {section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
         <Body section={section} onReady={() => setReady(1)} {...ctx} />
       </div>
