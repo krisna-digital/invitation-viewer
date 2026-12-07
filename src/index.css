@@ -23,6 +23,10 @@ body { background: var(--bg, #f8f4ec); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: 999px; font-size: 14px; letter-spacing: .5px; border: 1px solid var(--primary); cursor: pointer; text-decoration: none; }
 .btn-solid { background: var(--primary); color: var(--bg); }
 .btn-outline { background: transparent; color: inherit; }
+/* Footer: tombol sosial media kecil dan berjejer horizontal */
+.sec.footer .btn-row { margin-top: 6px; }
+.sec.footer .btn-row > [data-el] { margin-top: 0 !important; }
+.sec.footer .btn { min-height: 32px; padding: 6px 12px; font-size: 12px; gap: 6px; }
 .icon-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); cursor: pointer; background: transparent; color: inherit; }
 .icon-btn:disabled { opacity: .35; cursor: default; }
 .field { width: 100%; min-height: 48px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 12px; padding: 12px 14px; background: transparent; color: inherit; font-size: 16px; }
