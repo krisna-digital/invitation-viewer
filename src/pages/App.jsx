@@ -38,6 +38,7 @@ const Notice = ({ title, text, retry }) => (
 
 function Public() {
   const [state, setState] = useState({ loading: true });
+  const [wishes, setWishes] = useState([]);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!slug) return;
@@ -46,7 +47,9 @@ function Public() {
     getInvitation(slug, ac.signal).then((d) => {
       const errors = validateConfig(d.config);
       if (errors.length) throw new Error(errors[0] || 'Data undangan tidak valid');
-      document.title = d.title; setState({ data: { ...d, config: normalizeConfig(d.config) } });
+      document.title = d.title;
+      setWishes(Array.isArray(d.wishes) ? d.wishes : []);
+      setState({ data: { ...d, config: normalizeConfig(d.config) } });
     }).catch((e) => e.name !== 'AbortError' && setState({ error: e }));
     return () => ac.abort();
   }, [attempt]);
@@ -54,7 +57,8 @@ function Public() {
   if (state.error) return state.error.status === 404 ? <Notice title="Undangan tidak ditemukan" text="Periksa kembali tautan Anda atau hubungi pengundang." />
     : <Notice title="Gagal memuat" text={state.error.message} retry={() => setAttempt((a) => a + 1)} />;
   if (state.loading) return <main className="grid min-h-svh place-items-center" aria-busy="true"><Loader2 className="animate-spin text-stone-500" aria-label="Memuat" /></main>;
-  return <Invitation config={state.data.config} guest={guest} slug={slug} />;
+  return <Invitation config={state.data.config} guest={guest} slug={slug} wishes={wishes}
+    onWish={(w) => setWishes((p) => [w, ...p].slice(0, 50))} />;
 }
 
 function Preview() {
