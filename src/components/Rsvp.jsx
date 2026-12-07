@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { submitRsvp } from '@/services/invitation.js';
 
 const CODE = { yes: 'hadir', no: 'tidak', maybe: 'ragu' };
-export default function Rsvp({ data, slug, guest, preview }) {
+export default function Rsvp({ data, slug, guest, preview, onWish }) {
   const [f, setF] = useState({ name: guest, attending: 'yes', guests: 1, message: '' });
   const [state, setState] = useState({ busy: false, done: false, error: '' });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -14,6 +14,7 @@ export default function Rsvp({ data, slug, guest, preview }) {
     setState({ busy: true, done: false, error: '' });
     try {
       await submitRsvp({ event: slug, name: f.name, response: CODE[f.attending], guests: Number(f.guests), message: f.message });
+      if (f.message.trim()) onWish?.({ name: f.name.trim(), message: f.message.trim(), response: CODE[f.attending], guests: Number(f.guests), created_at: new Date().toISOString() });
       setState({ busy: false, done: true, error: '' });
     } catch (err) { setState({ busy: false, done: false, error: err.message }); }
   }
