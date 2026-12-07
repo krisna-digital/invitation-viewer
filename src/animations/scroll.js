@@ -28,8 +28,9 @@ export function useSmoothScroll(enabled, locked) {
   }, [enabled]);
   useEffect(() => {
     document.documentElement.style.overflow = locked ? 'hidden' : '';
+    document.body.style.overflow = locked ? 'hidden' : '';
     if (locked) lenis?.stop(); else { lenis?.start(); ScrollTrigger.refresh(); }
-    return () => { document.documentElement.style.overflow = ''; };
+    return () => { document.documentElement.style.overflow = ''; document.body.style.overflow = ''; };
   }, [locked, enabled]);
 }
 
