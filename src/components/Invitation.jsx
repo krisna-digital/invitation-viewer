@@ -13,7 +13,7 @@ export default function Invitation({ config, guest, slug, preview, selectedId, o
   // yang mengarah ke section berikutnya (mis. Pawiwahan Tema 3).
   const hero = sections[0];
   const gate = !config.opening.enabled
-    ? hero?.elements?.find((el) => el.type === 'button' && typeof el.url === 'string' && el.url.startsWith('#'))
+    ? hero?.elements?.find((el) => el.type === 'button' && typeof el.url === 'string' && el.url.startsWith('#') && /buka/i.test(el.label || ''))
     : null;
   const overlay = showOpening && Boolean(config.opening.enabled);
   const [opened, setOpened] = useState(() => !showOpening || !(config.opening.enabled || gate));
