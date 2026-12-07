@@ -41,12 +41,13 @@ function Body({ section, onReady, ...ctx }) {
   }
 }
 
-export default function Section({ section, index, active, selected, onSelect, ...ctx }) {
+export default function Section({ section, index, active, selected, onSelect, onGate, ...ctx }) {
   const ref = useRef(null);
   const s = section.style;
   const footer = section.type === 'closing';
   const [ready, setReady] = useState(0);
   useSectionAnimation(ref, section, active, ready);
+  const gateFor = (el) => (onGate && onGate.id === el.id ? onGate.run : undefined);
   // Footer (Matur Suksma / Krisna Digital): hitam, teks putih, lebih ringkas.
   const bg = footer ? { background: '#000000' }
     : s.bgType === 'color' ? { background: s.bg }
@@ -66,9 +67,9 @@ export default function Section({ section, index, active, selected, onSelect, ..
         {footer ? <>
           {section.elements.filter((el) => el.type !== 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
           <div className="btn-row flex flex-wrap items-center justify-center gap-2">
-            {section.elements.filter((el) => el.type === 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} />)}
+            {section.elements.filter((el) => el.type === 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} onGate={gateFor(el)} />)}
           </div>
-        </> : section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
+        </> : section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} onGate={gateFor(el)} />)}
         <Body section={section} onReady={() => setReady(1)} {...ctx} />
       </div>
     </section>
