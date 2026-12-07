@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import LazyVideo from './LazyVideo.jsx';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 function useDrag(ref) {
   const moved = useRef(false);
@@ -75,6 +76,10 @@ function Lightbox({ items, index, setIndex }) {
 
 export default function Gallery({ data }) {
   const [open, setOpen] = useState(null);
+  // Foto baru mengubah tinggi section; segarkan ScrollTrigger agar animasi
+  // section di bawah galeri tetap mengikuti posisi terbaru di preview.
+  const signature = `${data.layout}|${(data.images || []).length}|${data.videoSrc || ''}`;
+  useEffect(() => { ScrollTrigger.refresh(); }, [signature]);
   const photos = (Array.isArray(data.images) ? data.images : []).filter((i) => i?.src);
   const video = data.videoSrc ? [{ video: true, src: data.videoSrc, poster: data.videoPoster }] : [];
   const items = [...photos, ...video];
