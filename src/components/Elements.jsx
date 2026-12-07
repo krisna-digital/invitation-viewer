@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { textStyle } from '@/utils/style.js';
 import { scrollToSection } from '@/animations/scroll.js';
 
-export default function Element({ el, guest, heroTitle }) {
+export default function Element({ el, guest, heroTitle, onGate }) {
   let node;
   if (el.type === 'text') {
     const Tag = el.role === 'heading' ? (heroTitle ? 'h1' : 'h2') : 'p';
@@ -19,7 +19,7 @@ export default function Element({ el, guest, heroTitle }) {
     const anchor = el.url.startsWith('#');
     node = <div style={{ marginTop: el.style.marginTop || undefined }}>
       <motion.a whileTap={{ scale: 0.96 }} className={`btn btn-${el.style.variant}`} href={el.url}
-        {...(anchor ? { onClick: (e) => { e.preventDefault(); scrollToSection(el.url.slice(1)); } } : { target: '_blank', rel: 'noopener noreferrer' })}>{el.label}</motion.a>
+        {...(anchor ? { onClick: (e) => { e.preventDefault(); if (onGate) onGate(); else scrollToSection(el.url.slice(1)); } } : { target: '_blank', rel: 'noopener noreferrer' })}>{el.label}</motion.a>
     </div>;
   }
   return <div data-reveal data-el={el.id}>{node}</div>;
