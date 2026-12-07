@@ -5,6 +5,7 @@ import Element from './Elements.jsx';
 import Ornament from './Ornament.jsx';
 import Countdown from './Countdown.jsx';
 import LazyVideo from './LazyVideo.jsx';
+import Gift from './Gift.jsx';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const Gallery = lazy(() => import('./Gallery.jsx'));
@@ -21,6 +22,7 @@ function Body({ section, onReady, ...ctx }) {
     case 'gallery': return <Loaded onReady={onReady}><Gallery data={d} /></Loaded>;
     case 'video': return d.src ? <div data-reveal className="w-full"><LazyVideo {...d} /></div> : null;
     case 'countdown': return <Countdown data={d} />;
+    case 'gift': return <Gift data={d} />;
     case 'rsvp': return <Loaded onReady={onReady}><Rsvp data={d} {...ctx} /></Loaded>;
     case 'event': return <div className="grid w-full gap-4">{d.items.map((i) => (
       <article data-reveal key={i.id} className="card">
