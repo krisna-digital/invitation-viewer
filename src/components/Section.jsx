@@ -53,7 +53,7 @@ export default function Section({ section, index, active, selected, onSelect, ..
     : s.bgType === 'gradient' ? { background: `linear-gradient(${s.gradientAngle}deg, ${s.gradientFrom}, ${s.gradientTo})` }
     : s.bgType === 'image' && s.bgImage ? { backgroundImage: `url(${JSON.stringify(s.bgImage)})`, backgroundColor: s.bg } : null;
   return (
-    <section ref={ref} id={section.id} className={`sec ${selected ? 'selected' : ''}`} onClickCapture={onSelect}
+    <section ref={ref} id={section.id} className={`sec ${selected ? 'selected' : ''} ${footer ? 'footer' : ''}`} onClickCapture={onSelect}
       style={{ minHeight: footer ? undefined : (s.minHeight ? `${s.minHeight}svh` : undefined),
         paddingBlock: footer ? Math.min(Number(s.paddingY) || 40, 36) : s.paddingY,
         justifyContent: { top: 'flex-start', center: 'center', bottom: 'flex-end' }[s.vAlign],
@@ -63,7 +63,12 @@ export default function Section({ section, index, active, selected, onSelect, ..
       {s.overlayOpacity > 0 && <div className="sec-overlay" style={{ background: s.overlayColor, opacity: s.overlayOpacity }} aria-hidden="true" />}
       {section.ornaments.map((o) => <Ornament key={o.id} o={o} color={s.ornamentColor || 'var(--accent)'} />)}
       <div className="sec-inner" style={{ gap: footer ? Math.min(Number(s.gap) || 12, 10) : s.gap, textAlign: s.align, alignItems: 'stretch' }}>
-        {section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
+        {footer ? <>
+          {section.elements.filter((el) => el.type !== 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
+          <div className="btn-row flex flex-wrap items-center justify-center gap-2">
+            {section.elements.filter((el) => el.type === 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} />)}
+          </div>
+        </> : section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
         <Body section={section} onReady={() => setReady(1)} {...ctx} />
       </div>
     </section>
