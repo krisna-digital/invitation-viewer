@@ -64,6 +64,6 @@ function Public() {
 function Preview() {
   const { msg, error, select } = usePreview(true);
   if (!msg) return <Notice title="Preview" text={error || 'Menunggu data dari Editor…'} />;
-  return <Invitation key={msg.nonce} config={normalizeConfig(msg.config)} guest={msg.guest} preview={!msg.live} showOpening={msg.live} selectedId={msg.selectedId} onSelect={msg.live ? undefined : select} />;
+  return <Invitation key={msg.nonce} config={normalizeConfig(msg.config)} guest={msg.guest} preview={!msg.live} showOpening selectedId={msg.selectedId} onSelect={msg.live ? undefined : select} />;
 }
 export default function App() { return isPreview ? <Preview /> : <Public />; }
