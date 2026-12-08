@@ -6,6 +6,7 @@ import Ornament from './Ornament.jsx';
 import Countdown from './Countdown.jsx';
 import LazyVideo from './LazyVideo.jsx';
 import Gift from './Gift.jsx';
+import Udb2Body, { Udb2Closing, Udb2Hero } from './Udb2.jsx';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const Gallery = lazy(() => import('./Gallery.jsx'));
@@ -41,36 +42,50 @@ function Body({ section, onReady, ...ctx }) {
   }
 }
 
-export default function Section({ section, index, active, selected, onSelect, onGate, ...ctx }) {
+export default function Section({ section, index, active, selected, onSelect, onGate, preset, ...ctx }) {
   const ref = useRef(null);
   const s = section.style;
+  const udb2 = preset === 'udb2';
   const footer = section.type === 'closing';
-  const [ready, setReady] = useState(0);
+  const [ready, setReady] = useState(udb2 ? 1 : 0);
   useSectionAnimation(ref, section, active, ready);
   const gateFor = (el) => (onGate && onGate.id === el.id ? onGate.run : undefined);
+  // Sampul preset ini punya slider latar + gelombang, jadi dirender tanpa pembungkus .sec-inner.
+  if (udb2 && section.type === 'hero') {
+    return (
+      <section ref={ref} id={section.id} className={`sec s-hero udb2-hero-section ${selected ? 'selected' : ''}`} onClickCapture={onSelect} style={{ background: '#000', color: '#fff' }}>
+        <Udb2Hero section={section} index={index} active={active} guest={ctx.guest} onGate={onGate} />
+      </section>
+    );
+  }
   // Footer (Matur Suksma / Krisna Digital): hitam, teks putih, lebih ringkas.
-  const bg = footer ? { background: '#000000' }
+  // Preset udb2 memakai footer terang sesuai template aslinya.
+  const bg = footer && !udb2 ? { background: '#000000' }
     : s.bgType === 'color' ? { background: s.bg }
     : s.bgType === 'gradient' ? { background: `linear-gradient(${s.gradientAngle}deg, ${s.gradientFrom}, ${s.gradientTo})` }
     : s.bgType === 'image' && s.bgImage ? { backgroundImage: `url(${JSON.stringify(s.bgImage)})`, backgroundColor: s.bg } : null;
+  const darkFooter = footer && !udb2;
   return (
-    <section ref={ref} id={section.id} className={`sec ${selected ? 'selected' : ''} ${footer ? 'footer' : ''}`} onClickCapture={onSelect}
+    <section ref={ref} id={section.id} className={`sec s-${section.type} ${selected ? 'selected' : ''} ${footer ? 'footer' : ''} ${udb2 ? 'udb2-section' : ''}`} onClickCapture={onSelect}
       style={{ minHeight: footer ? undefined : (s.minHeight ? `${s.minHeight}svh` : undefined),
-        paddingBlock: footer ? Math.min(Number(s.paddingY) || 40, 36) : s.paddingY,
+        paddingBlock: darkFooter ? Math.min(Number(s.paddingY) || 40, 36) : s.paddingY,
         justifyContent: { top: 'flex-start', center: 'center', bottom: 'flex-end' }[s.vAlign],
-        color: footer ? '#ffffff' : (s.textColor || undefined), '--heading': footer ? '#ffffff' : (s.headingColor || 'var(--primary)'),
+        color: darkFooter ? '#ffffff' : (s.textColor || undefined), '--heading': darkFooter ? '#ffffff' : (s.headingColor || 'var(--primary)'),
         border: s.borderWidth ? `${s.borderWidth}px solid ${s.borderColor}` : undefined }}>
       {bg && <div className="sec-bg" style={{ ...bg, opacity: footer ? 1 : s.opacity }} aria-hidden="true" />}
       {s.overlayOpacity > 0 && <div className="sec-overlay" style={{ background: s.overlayColor, opacity: s.overlayOpacity }} aria-hidden="true" />}
       {section.ornaments.map((o) => <Ornament key={o.id} o={o} color={s.ornamentColor || 'var(--accent)'} />)}
-      <div className="sec-inner" style={{ gap: footer ? Math.min(Number(s.gap) || 12, 10) : s.gap, textAlign: s.align, alignItems: 'stretch' }}>
-        {footer ? <>
-          {section.elements.filter((el) => el.type !== 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
-          <div className="btn-row flex flex-wrap items-center justify-center gap-2">
-            {section.elements.filter((el) => el.type === 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} onGate={gateFor(el)} />)}
-          </div>
-        </> : section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} onGate={gateFor(el)} />)}
-        <Body section={section} onReady={() => setReady(1)} {...ctx} />
+      <div className="sec-inner" style={{ gap: darkFooter ? Math.min(Number(s.gap) || 12, 10) : s.gap, textAlign: s.align, alignItems: 'stretch' }}>
+        {udb2 ? (footer
+          ? <Udb2Closing section={section} guest={ctx.guest} />
+          : <Udb2Body section={section} index={index} active={active} guest={ctx.guest} slug={ctx.slug} preview={ctx.preview} onWish={ctx.onWish} wishes={ctx.wishes} />)
+          : footer ? <>
+            {section.elements.filter((el) => el.type !== 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} />)}
+            <div className="btn-row flex flex-wrap items-center justify-center gap-2">
+              {section.elements.filter((el) => el.type === 'button').map((el) => <Element key={el.id} el={el} guest={ctx.guest} onGate={gateFor(el)} />)}
+            </div>
+          </> : section.elements.map((el) => <Element key={el.id} el={el} guest={ctx.guest} heroTitle={index === 0} onGate={gateFor(el)} />)}
+        {!udb2 && <Body section={section} onReady={() => setReady(1)} {...ctx} />}
       </div>
     </section>
   );
