@@ -9,6 +9,7 @@ import Nav from './Nav.jsx';
 
 export default function Invitation({ config, guest, slug, preview, selectedId, onSelect, showOpening = true, wishes = [], onWish }) {
   const sections = config.sections.filter((s) => s.visible);
+  const preset = config.theme.preset || '';
   // "Buka Undangan" bisa berupa halaman pembuka terpisah, atau tombol di dalam sampul
   // yang mengarah ke section berikutnya (mis. Pawiwahan Tema 3).
   const hero = sections[0];
@@ -38,13 +39,13 @@ export default function Invitation({ config, guest, slug, preview, selectedId, o
   }, [opened]);
   return (
     <MotionConfig reducedMotion="user">
-      <div className="inv" style={themeVars(config.theme)}>
+      <div className={`inv${preset === 'udb2' ? ' theme-udb2' : ''}`} style={themeVars(config.theme)}>
         <main inert={!opened && Boolean(config.opening.enabled)} style={{ paddingBottom: config.settings.nav ? 76 : 0 }}>
-          {sections.map((s, i) => <Section key={s.id} section={s} index={i} active={opened && !preview} guest={name} slug={slug} preview={preview} onWish={onWish} wishes={wishes}
+          {sections.map((s, i) => <Section key={s.id} section={s} index={i} active={opened && !preview} guest={name} slug={slug} preview={preview} preset={preset} onWish={onWish} wishes={wishes}
             onGate={i === 0 && gate && !preview ? { id: gate.id, run: () => open(gate.url.slice(1)) } : undefined}
             selected={preview && selectedId === s.id} onSelect={onSelect ? (e) => { const el = e.target.closest('[data-el]'); onSelect(s.id, el?.dataset.el ?? null); } : undefined} />)}
         </main>
-        <AnimatePresence>{!opened && overlay && <Opening opening={config.opening} guest={name} onOpen={() => open()} />}</AnimatePresence>
+        <AnimatePresence>{!opened && overlay && <Opening opening={config.opening} guest={name} preset={preset} onOpen={() => open()} />}</AnimatePresence>
         <Music ref={music} music={config.music} />
         {opened && config.settings.nav && <Nav sections={sections} />}
       </div>
