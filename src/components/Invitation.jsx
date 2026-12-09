@@ -46,7 +46,7 @@ export default function Invitation({ config, guest, slug, preview, selectedId, o
             selected={preview && selectedId === s.id} onSelect={onSelect ? (e) => { const el = e.target.closest('[data-el]'); onSelect(s.id, el?.dataset.el ?? null); } : undefined} />)}
         </main>
         <AnimatePresence>{!opened && overlay && <Opening opening={config.opening} guest={name} preset={preset} onOpen={() => open()} />}</AnimatePresence>
-        <Music ref={music} music={config.music} />
+        <Music ref={music} music={config.music} preset={preset} />
         {opened && config.settings.nav && <Nav sections={sections} />}
       </div>
     </MotionConfig>
