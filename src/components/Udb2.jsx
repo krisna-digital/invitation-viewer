@@ -327,8 +327,8 @@ export function Udb2Rsvp({ section, guest, slug, preview, onWish, wishes }) {
           {state.done && <p className="udb2-rsvp-thanks" role="status">{data.thanks}</p>}
           <button type="submit" className="udb2-rsvp-submit" disabled={state.busy}>{state.busy ? 'Mengirim…' : (data.submit || 'Kirim Ucapan')}</button>
         </form>
-        <Udb2Wishes wishes={wishes} title={data.wishesTitle || ''} />
       </div>
+      <Udb2Wishes wishes={wishes} title={data.wishesTitle || ''} />
     </div>
   );
 }
@@ -340,9 +340,11 @@ export function Udb2Gift({ section, guest }) {
   const accounts = (Array.isArray(data.accounts) ? data.accounts : []).filter((a) => a?.number);
   return (
     <div className="udb2-amplop">
-      {section.elements.filter(isText).map((el) => (el.role === 'heading'
-        ? <h2 key={el.id} className="udb2-script-title udb2-center" data-reveal>{txt(el.content, guest)}</h2>
-        : <p key={el.id} className="udb2-gift-intro udb2-italic" data-reveal>{txt(el.content, guest)}</p>))}
+      <div className="udb2-gift-head">
+        {section.elements.filter(isText).map((el) => (el.role === 'heading'
+          ? <h2 key={el.id} className="udb2-script-title udb2-center" data-reveal>{txt(el.content, guest)}</h2>
+          : <p key={el.id} className="udb2-gift-intro udb2-italic" data-reveal>{txt(el.content, guest)}</p>))}
+      </div>
       <div className="udb2-cards">
         {accounts.map((a) => (
           <div className="udb2-atm" key={a.id || a.number} data-reveal>
