@@ -1,7 +1,7 @@
-import { CalendarHeart, Clock, Home, Image, MailCheck, MapPin, Users, Video } from 'lucide-react';
+import { CalendarHeart, Gift, Clock, Home, Image, MailCheck, MapPin, Users, Video } from 'lucide-react';
 import { motion } from 'motion/react';
 import { scrollToSection } from '@/animations/scroll.js';
-const ICONS = { hero: Home, couple: Users, event: CalendarHeart, countdown: Clock, location: MapPin, gallery: Image, video: Video, rsvp: MailCheck };
+const ICONS = { hero: Home, couple: Users, event: CalendarHeart, countdown: Clock, location: MapPin, gallery: Image, video: Video, rsvp: MailCheck, gift: Gift };
 export default function Nav({ sections }) {
   const items = sections.filter((s) => ICONS[s.type]);
   if (items.length < 2) return null;
