@@ -237,14 +237,14 @@ export function Udb2Video({ section, guest }) {
   return (
     <div className="udb2-video">
       {textNodes(section.elements, guest)}
-      {d.src && <div className="udb2-video-frame" data-reveal><LazyVideo src={d.src} poster={d.poster} /></div>}
+      {d.src && <div className="udb2-video-frame" data-reveal><LazyVideo src={d.src.includes('#') ? d.src : `${d.src}#t=0.1`} poster={d.poster} /></div>}
     </div>
   );
 }
 
 /* ============================== RSVP / UCAPAN ============================== */
 const CODE = { yes: 'hadir', no: 'tidak', maybe: 'ragu' };
-const LABEL = { hadir: 'Hadir', tidak: 'Tidak hadir', ragu: 'Masih ragu' };
+const LABEL = { hadir: 'Saya akan hadir', tidak: 'Maaf saya berhalangan hadir', ragu: 'Masih ragu' };
 function copyText(text) {
   return navigator.clipboard?.writeText(text).then(() => true).catch(() => {
     try {
@@ -256,27 +256,25 @@ function copyText(text) {
 
 function Udb2Wishes({ wishes, title }) {
   const items = (Array.isArray(wishes) ? wishes : []).filter((w) => w?.message && w?.name).slice(0, 50);
-  if (!items.length) return null;
   return (
     <div className="udb2-wishes-wrap">
-      {title ? <h3 className="udb2-wishes-title">{title}</h3> : null}
-      <div className="udb2-wishes-scroll">
+      <h2 className="udb2-wishes-title udb2-script-title udb2-center">{title || 'Ucapan Doa'}</h2>
+      {items.length > 0 && <div className="udb2-wishes-scroll">
         {items.map((w, i) => (
           <div className="udb2-wish" key={`${w.name}-${i}`}>
-            <div className="udb2-wish-name">{w.name}</div>
-            <div className="udb2-wish-attend">{LABEL[w.response] || ''}</div>
             <div className="udb2-wish-bubble">{w.message}</div>
             <div className="udb2-wish-pointer" />
+            <div className="udb2-wish-name">{w.name}, <span className="udb2-wish-attend">{LABEL[w.response] || ''}</span></div>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
 
 export function Udb2Rsvp({ section, guest, slug, preview, onWish, wishes }) {
   const data = section.data || {};
-  const [f, setF] = useState({ name: guest || '', attending: 'yes', guests: 1, message: '' });
+  const [f, setF] = useState({ name: '', attending: 'yes', guests: 1, message: '' });
   const [state, setState] = useState({ busy: false, done: false, error: '' });
   const uid = useRef(`rsvp_${Math.random().toString(36).slice(2, 8)}`).current;
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -304,7 +302,7 @@ export function Udb2Rsvp({ section, guest, slug, preview, onWish, wishes }) {
           </div>
           <div className="udb2-rsvp-field">
             <label htmlFor={`${uid}_message`}>{data.messageLabel || 'Ucapan'}</label>
-            <textarea id={`${uid}_message`} rows={3} required maxLength={500} value={f.message} onChange={set('message')} />
+            <textarea id={`${uid}_message`} rows={3} maxLength={500} value={f.message} onChange={set('message')} />
           </div>
           <div className="udb2-rsvp-field">
             <label>{data.attendLabel || 'Kehadiran'}</label>
