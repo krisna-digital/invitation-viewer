@@ -1,10 +1,19 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Music2, Pause } from 'lucide-react';
+import { Music2, Pause, Volume2, VolumeX } from 'lucide-react';
 
-const Music = forwardRef(function Music({ music }, handle) {
+const Music = forwardRef(function Music({ music, preset }, handle) {
   const audio = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const udb2 = preset === 'udb2';
+  const [visible, setVisible] = useState(!udb2);
+  useEffect(() => {
+    if (!udb2) { setVisible(true); return; }
+    const on = () => setVisible(window.scrollY > 90);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [udb2]);
   const play = () => { const a = audio.current; if (!a) return; a.volume = music.volume; a.play().catch(() => setPlaying(false)); };
   useImperativeHandle(handle, () => ({ play }));
   useEffect(() => { if (audio.current) audio.current.volume = music.volume; }, [music.volume]);
@@ -18,9 +27,13 @@ const Music = forwardRef(function Music({ music }, handle) {
   return (<>
     <audio ref={audio} src={music.src} loop={music.loop} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     {music.showButton && <motion.button type="button" whileTap={{ scale: 0.9 }} onClick={() => (playing ? audio.current.pause() : play())}
-      className="fixed z-30 grid h-12 w-12 place-items-center rounded-full shadow-lg" aria-label={playing ? 'Jeda musik' : 'Putar musik'}
-      style={{ background: 'var(--primary)', color: 'var(--bg)', bottom: 'calc(76px + env(safe-area-inset-bottom))', [music.position === 'left' ? 'left' : 'right']: 14 }}>
-      {playing ? <Pause size={18} /> : <Music2 size={18} />}</motion.button>}
+      className="fixed z-30 grid place-items-center rounded-full shadow-lg" aria-label={playing ? 'Jeda musik' : 'Putar musik'}
+      style={udb2
+        ? { background: 'linear-gradient(135deg, #cdb87c 0%, #C2AB68 100%)', color: '#fff', width: 42, height: 43, borderRadius: 30, bottom: 20, [music.position === 'left' ? 'left' : 'right']: 20, opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none', transition: 'opacity .15s ease' }
+        : { background: 'var(--primary)', color: 'var(--bg)', bottom: 'calc(76px + env(safe-area-inset-bottom))', width: 48, height: 48, [music.position === 'left' ? 'left' : 'right']: 14 }}>
+      {udb2
+        ? (playing ? <Volume2 size={20} /> : <VolumeX size={20} />)
+        : (playing ? <Pause size={18} /> : <Music2 size={18} />)}</motion.button>}
   </>);
 });
 export default Music;
