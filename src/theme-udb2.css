@@ -20,7 +20,12 @@
   background: #fff;
 }
 .theme-udb2 .sec { font-family: 'Cardo', Georgia, serif; font-size: 19px; }
-.theme-udb2 .sec-inner { max-width: 1140px; padding-inline: 15px; }
+/* Lebar kontainer mengikuti Bootstrap (dipakai template aslinya) agar proporsi 1:1. */
+.theme-udb2 .sec-inner { width: 100%; max-width: 100%; padding-inline: 15px; }
+@media (min-width: 576px) { .theme-udb2 .sec-inner { max-width: 540px; } }
+@media (min-width: 768px) { .theme-udb2 .sec-inner { max-width: 720px; } }
+@media (min-width: 992px) { .theme-udb2 .sec-inner { max-width: 960px; } }
+@media (min-width: 1200px) { .theme-udb2 .sec-inner { max-width: 1140px; } }
 .theme-udb2 .txt { text-wrap: wrap; }
 .theme-udb2 img { max-width: 100%; height: auto; }
 .theme-udb2 .font-script { font-family: 'Georgina', cursive; font-size: 40px; font-weight: 400; word-spacing: -8px; line-height: 1.25; }
@@ -74,10 +79,10 @@
 @media (min-width: 768px) { .theme-udb2 .udb2-mempelai-foto { max-width: 250px; padding: 40px 10px 20px; } }
 
 /* ---------------- Lokasi / Acara ---------------- */
-.theme-udb2 .s-location { position: relative; background: #f3eddf; padding: 120px 0 40px !important; }
+.theme-udb2 .s-location { position: relative; background: #f3eddf; padding: 120px 0 0 !important; }
 .theme-udb2 .udb2-location { position: relative; width: 100%; }
 .theme-udb2 .udb2-location-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 550px; background-size: cover; background-repeat: no-repeat; background-position: center 50%; z-index: 0; }
-.theme-udb2 .udb2-acara-wrap { position: relative; z-index: 1; width: 50%; margin: 0 auto; padding: 0 4px; }
+.theme-udb2 .udb2-acara-wrap { position: relative; z-index: 1; width: 100%; margin: 0 auto; padding: 0 4px; }
 .theme-udb2 .udb2-acara-box { background: rgba(255, 255, 255, .44); padding: 40px 10px; border-radius: 20px; text-align: center; margin: 10px; }
 .theme-udb2 .udb2-acara-icon img { display: block; width: 80px; margin: 0 auto; }
 .theme-udb2 .udb2-acara-title { font-family: 'Gilda Display', serif; font-size: 28px; text-transform: uppercase; margin: 20px 0 12px; font-weight: 400; }
@@ -90,9 +95,10 @@
 .theme-udb2 .udb2-location-notes p { margin: 0 0 20px; font-size: 19px; }
 .theme-udb2 .udb2-keluarga { font-style: italic; font-weight: bold; white-space: pre-line; }
 
-@media (max-width: 767px) { .theme-udb2 .udb2-acara-wrap { width: 100%; } }
 @media (min-width: 768px) {
-  .theme-udb2 .s-location { padding: 100px 0 40px !important; }
+  .theme-udb2 .s-location { padding: 100px 0 0 !important; }
+  /* col-md-6 offset-md-3 */
+  .theme-udb2 .udb2-acara-wrap { width: calc(50% + 15px); }
   .theme-udb2 .udb2-location-overlay { height: 620px; }
 }
 
@@ -101,6 +107,11 @@
 .theme-udb2 .udb2-countdown { width: 100%; }
 .theme-udb2 .udb2-countdown .udb2-script-title { margin: 30px 0 0; }
 .theme-udb2 .udb2-counter-list { display: flex; flex-wrap: wrap; margin-top: 38px; }
+@media (min-width: 768px) {
+  .theme-udb2 .s-countdown { padding: 0 0 100px !important; }
+  /* col-md-8 offset-md-2 */
+  .theme-udb2 .udb2-counter-list { width: calc(66.6667% + 20px); margin-left: auto; margin-right: auto; padding-inline: 15px; }
+}
 .theme-udb2 .udb2-counter-item { width: 25%; padding: 4px; }
 .theme-udb2 .udb2-counter-box { background: linear-gradient(135deg, #cdb87c 0%, #C2AB68 100%); border-radius: 10px; padding: 18px 0 10px; color: #F1F1F1; }
 .theme-udb2 .udb2-counting { font-family: 'Lora', serif; font-size: 38px; line-height: 1em; }
@@ -118,8 +129,15 @@
 
 /* ---------------- Kutipan ---------------- */
 .theme-udb2 .s-quote { background: #fff; padding: 70px 0 0 !important; }
-.theme-udb2 .s-quote .sec-inner { max-width: 570px; }
-.theme-udb2 .udb2-quote-wrap { width: 100%; }
+.theme-udb2 .udb2-quote-wrap { width: 100%; margin: 0 auto; }
+@media (min-width: 768px) {
+  /* col-md-8 offset-md-2 */
+  .theme-udb2 .udb2-quote-wrap { width: calc(66.6667% + 20px); padding-inline: 15px; }
+}
+@media (min-width: 992px) {
+  /* col-lg-6 offset-lg-3 */
+  .theme-udb2 .udb2-quote-wrap { width: calc(50% + 15px); }
+}
 .theme-udb2 .udb2-quote-box { position: relative; border-radius: 20px; background: #f3eddf; }
 .theme-udb2 .udb2-quote-img { display: block; width: 100%; border-radius: 20px 20px 0 0; }
 .theme-udb2 .udb2-quote-divider { height: 255px; background: #dfd4b9; border-radius: 0 0 20px 20px; }
@@ -159,12 +177,21 @@
 .theme-udb2 .udb2-video { width: 100%; }
 .theme-udb2 .udb2-video-frame { width: 100%; max-width: 760px; margin: 0 auto; }
 .theme-udb2 .udb2-video video { border-radius: 0 !important; }
+@media (min-width: 768px) {
+  /* col-md-8 offset-md-2 -> video di dalam col-md-12 */
+  .theme-udb2 .udb2-video { width: calc(66.6667% + 20px); margin-inline: auto; padding-inline: 15px; }
+  .theme-udb2 .udb2-video-frame { max-width: none; padding-inline: 15px; }
+}
 
 /* ---------------- RSVP / Ucapan ---------------- */
 .theme-udb2 .s-rsvp { background: #fff; padding: 20px 0 70px !important; }
 .theme-udb2 .udb2-ucapan { width: 100%; }
 .theme-udb2 .udb2-rsvp-wrap { width: 100%; max-width: 760px; margin: 0 auto; }
 .theme-udb2 .udb2-rsvp-form { width: 100%; margin: 0; text-align: left; }
+@media (min-width: 768px) {
+  /* col-md-8 offset-md-2 */
+  .theme-udb2 .udb2-rsvp-wrap { width: calc(66.6667% + 20px); max-width: none; padding-inline: 15px; }
+}
 .theme-udb2 .udb2-rsvp-field { position: relative; margin-bottom: 15px; }
 .theme-udb2 .udb2-rsvp-field label { display: block; margin: 0 0 4px 10px; font-size: 19px; font-style: normal; }
 .theme-udb2 .udb2-rsvp-field input, .theme-udb2 .udb2-rsvp-field textarea, .theme-udb2 .udb2-rsvp-field select { width: 100%; color: #1c1c1c; padding: 5px 10px; border: 0; border-bottom: 1px solid #a0977e; background: #f3eddf; border-radius: 4px; font-family: 'Cardo', Georgia, serif; font-size: 19px; font-style: normal; }
@@ -201,6 +228,11 @@
 .theme-udb2 .s-gift { background: #fff; padding: 70px 0 !important; }
 .theme-udb2 .udb2-amplop { width: 100%; }
 .theme-udb2 .udb2-gift-intro { max-width: 760px; margin: 0 auto 30px; font-style: italic; }
+@media (min-width: 768px) {
+  /* col-md-8 offset-md-2 untuk judul + paragraf */
+  .theme-udb2 .udb2-gift-head { width: calc(66.6667% + 20px); margin: 0 auto; padding-inline: 15px; }
+  .theme-udb2 .udb2-gift-intro { max-width: none; }
+}
 .theme-udb2 .udb2-cards { display: flex; flex-direction: column; align-items: stretch; gap: 24px; width: 100%; }
 .theme-udb2 .udb2-atm { position: relative; overflow: hidden; width: 100%; max-width: 360px; margin: 0 auto; padding: 30px 20px 25px; border-radius: 16px; color: #333; background: linear-gradient(135deg, #f3f3f3, #fdfbf8); box-shadow: 0 .2rem .5rem rgba(0, 0, 0, .05); transition: transform .2s ease; }
 .theme-udb2 .udb2-atm:hover { transform: translateY(-5px); }
@@ -226,13 +258,14 @@
 .theme-udb2 .udb2-opening { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: #000; }
 .theme-udb2 .udb2-opening-img { position: absolute; left: 0; top: 0; width: 100%; height: 90vh; background-position: center top; background-repeat: no-repeat; background-size: cover; z-index: 0; }
 .theme-udb2 .udb2-opening-dialog { position: relative; z-index: 1; height: 100vh; margin: 15px; }
-.theme-udb2 .udb2-opening-content { position: absolute; bottom: 12%; left: 0; right: 0; padding: 8px; color: #fff; text-align: center; }
+.theme-udb2 .udb2-opening-content { position: absolute; bottom: 12%; left: 0; right: 0; padding: 8px 8px 20px; color: #fff; text-align: center; }
 .theme-udb2 .udb2-opening-title { margin: 10px 0 6px; font-family: 'Georgina', cursive; font-size: 44px; font-weight: 400; line-height: 1.2; word-spacing: -8px; color: #fff; }
 .theme-udb2 .udb2-opening-heading { margin: 0 0 2px; font-size: 20px; }
 .theme-udb2 .udb2-opening-paragraph { margin: 0 0 5px; font-size: 18px; white-space: pre-line; }
 .theme-udb2 .udb2-opening-guest { margin: -3px 0 2px; font-size: 24px; font-weight: 600; }
 .theme-udb2 .udb2-btn-modal { display: inline-block; margin-top: 8px; padding: 8px 30px; border: 0; border-radius: 30px; color: #fff; background: linear-gradient(135deg, #cdb87c 0%, #C2AB68 100%); text-transform: uppercase; text-decoration: none; font-family: 'Cardo', Georgia, serif; font-size: 14px; cursor: pointer; }
 @media (min-width: 768px) { .theme-udb2 .udb2-opening-img { height: 100vh; } }
+@media (min-width: 576px) { .theme-udb2 .udb2-opening-dialog { max-width: 500px; margin: 1.75rem auto; } }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-udb2 .udb2-hero-slide, .theme-udb2 .udb2-gallery-item, .theme-udb2 .udb2-atm { transition: none; }
