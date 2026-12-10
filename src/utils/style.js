@@ -2,7 +2,7 @@ import { FONTS } from '@/shared/config.js';
 export const fontStack = (f) => `"${f}", ${/Garamond|Playfair|Lora|Cardo|Gilda Display/.test(f) ? 'serif' : /Great Vibes|Georgina/.test(f) ? 'cursive' : 'sans-serif'}`;
 // Font statis hanya punya bobot tertentu; meminta bobot yang tidak ada membuat
 // seluruh stylesheet Google Fonts gagal dimuat.
-const STATIC_WEIGHTS = { 'Cardo': '400;700', 'Didact Gothic': '400', 'Gilda Display': '400', 'Great Vibes': '400' };
+const STATIC_WEIGHTS = { 'Cardo': '400;700', 'Didact Gothic': '400', 'Gilda Display': '400', 'Great Vibes': '400', 'Alice': '400' };
 export function loadFonts(config) {
   const used = new Set([config.theme.headingFont, config.theme.bodyFont]);
   config.sections.forEach((s) => s.elements.forEach((e) => e.style.font && used.add(e.style.font)));
