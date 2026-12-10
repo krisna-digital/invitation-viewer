@@ -34,6 +34,9 @@ body { background: var(--bg, #f8f4ec); }
 .field { width: 100%; min-height: 48px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 12px; padding: 12px 14px; background: transparent; color: inherit; font-size: 16px; }
 .field option { color: #222; }
 .card { border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 22px; padding: 24px 18px; }
+.event-extras { margin-top: 20px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); display: grid; gap: 14px; }
+.event-extra-title { font-family: var(--font-heading); font-size: 1.15rem; color: var(--heading); }
+.event-extra-person { margin-top: 2px; font-size: .95rem; opacity: .85; }
 .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
 .rail::-webkit-scrollbar { display: none; }
 .rail.dragging { cursor: grabbing; scroll-snap-type: none; }
