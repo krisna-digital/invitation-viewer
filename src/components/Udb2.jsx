@@ -19,8 +19,9 @@ function textNodes(elements, guest, headingClass = 'udb2-script-title', bodyClas
 function Buttons({ elements, guest, onGate }) {
   return (elements || []).filter((el) => el.type === 'button' && el.url).map((el) => {
     const anchor = el.url.startsWith('#');
+    const run = onGate && onGate.id === el.id ? onGate.run : null;
     return <a key={el.id} className="udb2-btn-modal" href={el.url} data-reveal
-      onClick={anchor ? (e) => { e.preventDefault(); if (onGate) onGate(); else scrollToSection(el.url.slice(1)); } : undefined}
+      onClick={anchor ? (e) => { e.preventDefault(); if (run) run(); else scrollToSection(el.url.slice(1)); } : undefined}
       {...(anchor ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{el.label}</a>;
   });
 }
