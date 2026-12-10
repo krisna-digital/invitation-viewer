@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./theme-udb2.css";
+@import "./theme-tanpafoto.css";
 html, body { margin: 0; overflow-x: clip; }
 body { background: var(--bg, #f8f4ec); }
 @layer components {
