@@ -93,31 +93,31 @@ export function Udb2Couple({ section, guest }) {
 }
 
 /* ============================== LOKASI ============================== */
-function AcaraCard({ item, extra }) {
-  if (!item) return null;
-  const hasContent = item.icon || item.title || item.date || item.time || item.venue || item.venueLabel || item.mapUrl;
-  if (!hasContent) return null;
-  return (
-    <div className={`udb2-acara-box${extra ? ' udb2-acara-box--extra' : ''}`} data-reveal>
-      {item.icon && <div className="udb2-acara-icon"><img src={item.icon} alt="" loading="lazy" /></div>}
-      {item.title && <div className="udb2-acara-title">{item.title}</div>}
-      {item.date && <div className="udb2-acara-detail">{item.date}</div>}
-      {item.time && <div className="udb2-acara-detail">{item.time}</div>}
-      {(item.venue || item.venueLabel) && <div className="udb2-acara-alamat">{item.venueLabel && <span>{item.venueLabel}<br /></span>}{item.venue}</div>}
-      {item.mapUrl && <><div className="udb2-acara-gap" /><a className="udb2-btn-map" href={item.mapUrl} target="_blank" rel="noopener noreferrer">{item.buttonText || 'Buka Peta'}</a></>}
-    </div>
-  );
-}
-
 export function Udb2Location({ section, guest }) {
   const d = section.data || {};
-  const events = Array.isArray(d.events) ? d.events : [];
+  const events = (Array.isArray(d.events) ? d.events : []).filter((e) => e && (e.title || e.person));
   return (
     <div className="udb2-location">
       {d.bgImage && <div className="udb2-location-overlay" style={{ backgroundImage: `linear-gradient(180deg, rgba(242,236,222,.4) 40%, #f3eddf 100%), url(${JSON.stringify(d.bgImage)})` }} aria-hidden="true" />}
       <div className="udb2-acara-wrap">
-        <AcaraCard item={d} />
-        {events.map((e, i) => <AcaraCard key={e?.id || i} item={e} extra />)}
+        <div className="udb2-acara-box" data-reveal>
+          {d.icon && <div className="udb2-acara-icon"><img src={d.icon} alt="" loading="lazy" /></div>}
+          {d.title && <div className="udb2-acara-title">{d.title}</div>}
+          {d.date && <div className="udb2-acara-detail">{d.date}</div>}
+          {d.time && <div className="udb2-acara-detail">{d.time}</div>}
+          {(d.venue || d.venueLabel) && <div className="udb2-acara-alamat">{d.venueLabel && <span>{d.venueLabel}<br /></span>}{d.venue}</div>}
+          {events.length > 0 && (
+            <div className="udb2-acara-extras">
+              {events.map((e, i) => (
+                <div className="udb2-acara-extra" key={e.id || i}>
+                  {e.title && <div className="udb2-acara-extra-title">{e.title}</div>}
+                  {e.person && <div className="udb2-acara-extra-person">{e.person}</div>}
+                </div>
+              ))}
+            </div>
+          )}
+          {d.mapUrl && <><div className="udb2-acara-gap" /><a className="udb2-btn-map" href={d.mapUrl} target="_blank" rel="noopener noreferrer">{d.buttonText || 'Buka Peta'}</a></>}
+        </div>
       </div>
       <div className="udb2-location-notes">
         {d.note1 && <p className="udb2-italic" data-reveal>{txt(d.note1, guest)}</p>}
