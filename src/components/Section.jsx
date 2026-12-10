@@ -25,11 +25,21 @@ function Body({ section, onReady, ...ctx }) {
     case 'countdown': return <Countdown data={d} />;
     case 'gift': return <Gift data={d} />;
     case 'rsvp': return <Loaded onReady={onReady}><Rsvp data={d} {...ctx} /></Loaded>;
-    case 'event': return <div className="grid w-full gap-4">{d.items.map((i) => (
+    case 'event': return <div className="grid w-full gap-4">{(d.items || []).map((i, idx) => (
       <article data-reveal key={i.id} className="card">
         <h3 className="txt text-2xl" style={{ fontFamily: 'var(--font-heading)', color: 'var(--heading)' }}>{i.title}</h3>
         <p className="txt mt-3">{i.date}</p><p className="txt">{i.time}</p>
         <p className="txt mt-3 font-semibold">{i.venue}</p><p className="txt text-sm opacity-80">{i.address}</p>
+        {idx === 0 && Array.isArray(d.events) && d.events.some((e) => e && (e.title || e.person)) && (
+          <div className="event-extras">
+            {d.events.filter((e) => e && (e.title || e.person)).map((e, k) => (
+              <div className="event-extra" key={e.id || k}>
+                {e.title && <div className="event-extra-title">{e.title}</div>}
+                {e.person && <p className="event-extra-person">{e.person}</p>}
+              </div>
+            ))}
+          </div>
+        )}
       </article>))}</div>;
     case 'location': return (
       <div data-reveal className="card w-full">
