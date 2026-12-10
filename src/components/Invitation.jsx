@@ -10,6 +10,7 @@ import Nav from './Nav.jsx';
 export default function Invitation({ config, guest, slug, preview, selectedId, onSelect, showOpening = true, wishes = [], onWish }) {
   const sections = config.sections.filter((s) => s.visible);
   const preset = config.theme.preset || '';
+  const themeClass = preset === 'udb2' ? ' theme-udb2' : preset === 'tanpafoto' ? ' theme-tanpafoto' : '';
   // "Buka Undangan" bisa berupa halaman pembuka terpisah, atau tombol di dalam sampul
   // yang mengarah ke section berikutnya (mis. Pawiwahan Tema 3).
   const hero = sections[0];
@@ -39,7 +40,7 @@ export default function Invitation({ config, guest, slug, preview, selectedId, o
   }, [opened]);
   return (
     <MotionConfig reducedMotion="user">
-      <div className={`inv${preset === 'udb2' ? ' theme-udb2' : ''}`} style={themeVars(config.theme)}>
+      <div className={`inv${themeClass}`} style={themeVars(config.theme)}>
         <main inert={!opened && Boolean(config.opening.enabled)} style={{ paddingBottom: config.settings.nav ? 76 : 0 }}>
           {sections.map((s, i) => <Section key={s.id} section={s} index={i} active={opened && !preview} guest={name} slug={slug} preview={preview} preset={preset} onWish={onWish} wishes={wishes}
             onGate={i === 0 && gate && !preview ? { id: gate.id, run: () => open(gate.url.slice(1)) } : undefined}
