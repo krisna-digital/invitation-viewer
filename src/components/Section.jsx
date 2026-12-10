@@ -54,7 +54,7 @@ export default function Section({ section, index, active, selected, onSelect, on
   if (udb2 && section.type === 'hero') {
     return (
       <section ref={ref} id={section.id} className={`sec s-hero udb2-hero-section ${selected ? 'selected' : ''}`} onClickCapture={onSelect} style={{ background: '#000', color: '#fff' }}>
-        <Udb2Hero section={section} index={index} active={active} guest={ctx.guest} onGate={onGate} />
+        <Udb2Hero section={section} index={index} active={active || Boolean(ctx.preview)} guest={ctx.guest} onGate={onGate} />
       </section>
     );
   }
