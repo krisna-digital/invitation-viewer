@@ -1,0 +1,424 @@
+/* ============================================================
+   UNDANGAN TANPA FOTO — preset "tanpafoto"
+   Semua aturan dibatasi .theme-tanpafoto agar template lain tidak berubah.
+   ============================================================ */
+@font-face {
+  font-family: 'Modernline';
+  src: url('./assets/tanpafoto/modernline.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Greenlight';
+  src: url('./assets/tanpafoto/Greenlight.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.theme-tanpafoto {
+  --tf-cream: #fffbf9;
+  --tf-sage: #6b7d69;
+  --tf-gold: #c29b4e;
+  --tf-grey: #e7e7e7;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  color: #222;
+  background: var(--tf-cream);
+}
+.theme-tanpafoto .sec { font-family: 'Work Sans', sans-serif; font-size: 16px; color: #222; overflow: visible; padding-block: 0 !important; }
+.theme-tanpafoto .sec-inner { width: 100%; max-width: 100%; padding-inline: 15px; gap: 0; }
+@media (min-width: 576px) { .theme-tanpafoto .sec-inner { max-width: 540px; } }
+@media (min-width: 768px) { .theme-tanpafoto .sec-inner { max-width: 720px; } }
+@media (min-width: 992px) { .theme-tanpafoto .sec-inner { max-width: 960px; } }
+@media (min-width: 1200px) { .theme-tanpafoto .sec-inner { max-width: 1140px; } }
+.theme-tanpafoto img { max-width: 100%; height: auto; }
+.theme-tanpafoto .tf-heading-title {
+  font-family: 'Modernline', cursive;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+  word-spacing: -4px;
+  color: var(--tf-gold);
+  text-align: center;
+  margin: 0;
+}
+.theme-tanpafoto .tf-paragraph { font-size: 16px; line-height: 1.6; text-align: center; margin: 0; }
+.theme-tanpafoto .tf-italic { font-style: italic; }
+.theme-tanpafoto .tf-floating { position: absolute; z-index: 0; pointer-events: none; background-repeat: no-repeat; background-size: contain; background-position: center; }
+
+/* ---------------- Sampul ---------------- */
+.theme-tanpafoto .tf-hero-section { padding: 0 !important; min-height: 100svh !important; background: var(--tf-cream); display: block; overflow: hidden; }
+.theme-tanpafoto .tf-hero { position: relative; width: 100%; height: 100svh; overflow: hidden; background: var(--tf-cream); }
+.theme-tanpafoto .tf-hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 0;
+  width: 100%; height: 100%;
+  background: url('./assets/tanpafoto/top_bg.png') no-repeat top center;
+  background-size: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+.theme-tanpafoto .tf-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('./assets/tanpafoto/bot_bg.png') no-repeat bottom center;
+  background-size: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+.theme-tanpafoto .tf-hero-floral-right {
+  right: -45px; top: -110px;
+  width: 340px;
+  aspect-ratio: 387 / 339;
+  background-image: url('./assets/tanpafoto/modal-img-right.png');
+  z-index: 1;
+}
+.theme-tanpafoto .tf-hero-floral-left {
+  left: -45px; bottom: -160px;
+  width: 340px;
+  aspect-ratio: 446 / 450;
+  background-image: url('./assets/tanpafoto/modal-img-left.png');
+  z-index: 1;
+}
+.theme-tanpafoto .tf-hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; width: 100%; height: 100%; }
+.theme-tanpafoto .tf-hero-content {
+  padding: 0 30px;
+  text-align: center;
+  position: relative;
+  width: 100%;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+@media (min-width: 600px) { .theme-tanpafoto .tf-hero-content { max-width: 340px; margin: 0 auto; } }
+@media (min-width: 700px) { .theme-tanpafoto .tf-hero-content { max-width: 360px; padding: 0; } }
+@media (min-width: 920px) { .theme-tanpafoto .tf-hero-content { max-width: 400px; } }
+.theme-tanpafoto .tf-hero-title {
+  font-family: 'Modernline', cursive;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  word-spacing: -4px;
+  color: #222;
+  margin: 0 0 16px;
+}
+.theme-tanpafoto .tf-hero-date { font-size: 17px; margin: -10px 0 14px; font-style: normal; }
+.theme-tanpafoto .tf-hero-guest-label { font-size: 14.5px; margin: 0 0 -5px; }
+.theme-tanpafoto .tf-hero-guest { font-family: 'Work Sans', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; margin: 4px 0 6px; }
+.theme-tanpafoto .tf-btn-modal {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 26px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--tf-sage);
+  color: #fff;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color .3s ease;
+}
+.theme-tanpafoto .tf-btn-modal:hover { color: #fff; background: #5c6d5a; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-hero-title { font-size: 42px; } }
+
+/* ---------------- Pembuka / Mempelai ---------------- */
+.theme-tanpafoto .s-couple { position: relative; background: var(--tf-cream); padding: 50px 0 90px !important; }
+.theme-tanpafoto .tf-intro { position: static; width: 100%; }
+.theme-tanpafoto .tf-intro-inner { position: relative; z-index: 1; width: 100%; }
+.theme-tanpafoto .tf-intro-floral-right {
+  right: -70px; top: 15%;
+  width: 160px;
+  aspect-ratio: 327 / 333;
+  background-image: url('./assets/tanpafoto/floating-2.png');
+  opacity: .35;
+}
+.theme-tanpafoto .tf-intro-floral-left {
+  bottom: 24%; left: -100px;
+  width: 180px;
+  aspect-ratio: 331 / 254;
+  background-image: url('./assets/tanpafoto/floating-1.png');
+  opacity: .35;
+}
+@media (min-width: 768px) {
+  .theme-tanpafoto .tf-intro-floral-right { top: 24%; right: -105px; width: 270px; }
+  .theme-tanpafoto .tf-intro-floral-left { bottom: 30%; left: -80px; width: 260px; }
+}
+.theme-tanpafoto .tf-intro-title { margin: 20px 0 20px; }
+.theme-tanpafoto .tf-intro-paragraph { margin: 0; }
+.theme-tanpafoto .tf-couple { display: flex; flex-direction: column; width: 100%; max-width: 360px; margin: 50px auto 0; }
+.theme-tanpafoto .tf-person { position: relative; flex: none; }
+.theme-tanpafoto .tf-person-name {
+  font-family: 'Greenlight', serif;
+  color: var(--tf-gold);
+  text-align: center;
+  line-height: 1.2em;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-top: -36px;
+  margin-bottom: -24px;
+}
+.theme-tanpafoto .tf-person-detail { text-align: center; margin: 30px 15px 10px; font-style: italic; line-height: 24px; }
+.theme-tanpafoto .tf-person-parents { text-align: center; margin-bottom: 12px; font-weight: 600; white-space: pre-line; line-height: 24px; }
+.theme-tanpafoto .tf-person-address { text-align: center; white-space: pre-line; line-height: 24px; padding-bottom: 24px; }
+.theme-tanpafoto .tf-dan {
+  font-family: 'Alice', serif;
+  text-align: center;
+  font-size: 130px;
+  line-height: 1.5;
+  opacity: .1;
+  margin-top: -110px;
+}
+.theme-tanpafoto .tf-person--bride { margin-top: -50px; }
+
+/* ---------------- Kutipan ---------------- */
+.theme-tanpafoto .s-quote {
+  position: relative;
+  padding: 90px 0 !important;
+  background-color: rgba(231, 231, 231, .6);
+  background-image: url('./assets/tanpafoto/bg-pattern.png');
+  background-repeat: repeat;
+}
+.theme-tanpafoto .tf-quote-wrap { width: 100%; margin: 0 auto; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-quote-wrap { width: 83.3333%; } }
+.theme-tanpafoto .tf-quote-inner { width: 100%; }
+.theme-tanpafoto .tf-quote-text {
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  font-style: italic;
+  font-weight: 400;
+  margin: 0 0 10px;
+  white-space: pre-line;
+}
+.theme-tanpafoto .tf-quote-translation { margin: 14px 0 0; }
+
+/* ---------------- Lokasi / Acara ---------------- */
+.theme-tanpafoto .s-location { position: relative; margin: 90px 0 0; background: var(--tf-cream); }
+.theme-tanpafoto .tf-location { position: static; width: 100%; }
+.theme-tanpafoto .tf-location-inner { position: relative; z-index: 1; width: 100%; margin: 0 auto; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-location-inner { width: 83.3333%; } }
+.theme-tanpafoto .tf-location-floral-right {
+  right: -72px; top: 14%;
+  width: 160px;
+  aspect-ratio: 327 / 333;
+  background-image: url('./assets/tanpafoto/floating-2.png');
+  opacity: .6;
+}
+.theme-tanpafoto .tf-location-floral-left {
+  bottom: 18%; left: -100px;
+  width: 180px;
+  aspect-ratio: 331 / 254;
+  background-image: url('./assets/tanpafoto/floating-1.png');
+  opacity: .6;
+}
+@media (min-width: 768px) {
+  .theme-tanpafoto .tf-location-floral-right { top: 12%; right: -105px; width: 270px; }
+  .theme-tanpafoto .tf-location-floral-left { bottom: 12%; left: -80px; width: 260px; }
+}
+.theme-tanpafoto .tf-acara { text-align: center; }
+.theme-tanpafoto .tf-acara-head,
+.theme-tanpafoto .tf-acara-detail,
+.theme-tanpafoto .tf-acara-alamat { font-style: italic; }
+.theme-tanpafoto .tf-acara-head { font-size: 20px; font-weight: 400; margin: 20px 0 8px; }
+.theme-tanpafoto .tf-acara-head.tf-acara-first { margin-top: 30px; }
+.theme-tanpafoto .tf-acara-detail { margin: 0 0 8px; }
+.theme-tanpafoto .tf-acara-di { font-size: 15px; }
+.theme-tanpafoto .tf-acara-alamat { font-size: 16px; line-height: 1.3; margin: -14px 0 0; }
+.theme-tanpafoto .tf-acara-map { margin-top: 20px; }
+.theme-tanpafoto .tf-btn-map {
+  display: inline-block;
+  padding: 7px 26px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--tf-sage);
+  color: #fff;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color .3s ease;
+}
+.theme-tanpafoto .tf-btn-map:hover { color: #fff; background: #5c6d5a; }
+.theme-tanpafoto .tf-acara-note1 { margin: 30px 0 20px; text-align: center; }
+.theme-tanpafoto .tf-acara-note2 { margin: 0; text-align: center; }
+.theme-tanpafoto .tf-acara-extras { margin: 22px 0 0; }
+.theme-tanpafoto .tf-acara-extra { padding-top: 14px; border-top: 1px solid rgba(107, 125, 105, .3); }
+.theme-tanpafoto .tf-acara-extra + .tf-acara-extra { margin-top: 14px; }
+.theme-tanpafoto .tf-acara-extra-title { font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3f4d3e; }
+.theme-tanpafoto .tf-acara-extra-person { margin-top: 2px; font-style: italic; }
+.theme-tanpafoto .tf-penutup {
+  font-family: 'Modernline', cursive;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  word-spacing: -3px;
+  color: var(--tf-gold);
+  text-align: center;
+  margin: 30px 0;
+}
+.theme-tanpafoto .tf-keluarga { font-style: italic; font-weight: 600; text-align: center; margin: 0 0 20px; white-space: pre-line; }
+.theme-tanpafoto .tf-keluarga-label { margin-bottom: 10px; }
+.theme-tanpafoto .tf-events { width: 100%; text-align: center; }
+.theme-tanpafoto .tf-event + .tf-event { margin-top: 26px; }
+
+/* ---------------- Hitung mundur ---------------- */
+.theme-tanpafoto .s-countdown { background: var(--tf-cream); margin: 50px 0 90px; }
+.theme-tanpafoto .tf-countdown { width: 100%; margin: 0 auto; text-align: center; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-countdown { width: 83.3333%; } }
+@media (min-width: 992px) { .theme-tanpafoto .tf-countdown { width: 66.6667%; } }
+.theme-tanpafoto .tf-countdown .tf-heading-title { margin: 0 0 20px; }
+.theme-tanpafoto .tf-countdown-list { display: flex; flex-wrap: wrap; width: 100%; margin-top: 38px; padding: 0 5px; text-align: center; }
+.theme-tanpafoto .tf-counter-item { width: 25%; padding: 3px; }
+.theme-tanpafoto .tf-counter-box { border-radius: 8px; background-color: var(--tf-sage); padding: 17px 0 13px; color: #fff; }
+.theme-tanpafoto .tf-counting { display: block; margin: 0 auto -3px; font-size: 34px; line-height: 1em; }
+.theme-tanpafoto .tf-counter-item p { display: block; margin: 0; text-align: center; font-size: 24px; }
+@media (max-width: 768px) {
+  .theme-tanpafoto .tf-countdown-list { margin-top: 18px; }
+  .theme-tanpafoto .tf-counting { font-size: 26px; }
+  .theme-tanpafoto .tf-counter-item p { padding: 0 0 6px; font-size: 14px; }
+}
+@media (min-width: 992px) {
+  .theme-tanpafoto .tf-counter-box { padding: 24px 0 18px; }
+  .theme-tanpafoto .tf-counting { font-size: 42px; }
+  .theme-tanpafoto .tf-counter-item p { padding: 0 0 6px; font-size: 16px; }
+}
+
+/* ---------------- RSVP / Ucapan ---------------- */
+.theme-tanpafoto .s-rsvp {
+  position: relative;
+  padding: 90px 0 70px !important;
+  background-color: rgba(231, 231, 231, .6);
+  background-image: url('./assets/tanpafoto/bg-pattern.png');
+  background-repeat: repeat;
+}
+.theme-tanpafoto .tf-ucapan { width: 100%; }
+.theme-tanpafoto .tf-ucapan-inner { width: 100%; margin: 0 auto; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-ucapan-inner { width: 66.6667%; } }
+.theme-tanpafoto .tf-ucapan-title { margin: 0 0 50px; }
+.theme-tanpafoto .tf-rsvp-form { width: 100%; margin: 0; text-align: left; }
+.theme-tanpafoto .tf-rsvp-field { position: relative; margin-bottom: 15px; text-align: left; }
+.theme-tanpafoto .tf-rsvp-field label { display: block; margin: 0 0 4px 10px; font-size: 16px; }
+.theme-tanpafoto .tf-rsvp-field input,
+.theme-tanpafoto .tf-rsvp-field textarea,
+.theme-tanpafoto .tf-rsvp-field select {
+  width: 100%;
+  padding: 5px 10px;
+  color: #1c1c1c;
+  border: 0;
+  border-bottom: 1px solid var(--tf-sage);
+  border-radius: 4px;
+  background-color: var(--tf-cream);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+}
+.theme-tanpafoto .tf-rsvp-field textarea { min-height: 90px; resize: vertical; }
+.theme-tanpafoto .tf-radio-wrapper { display: block; margin-top: 2px; }
+.theme-tanpafoto .tf-radio-item { position: relative; display: block; }
+.theme-tanpafoto .tf-radio-item input { display: none; }
+.theme-tanpafoto .tf-radio-item label { position: relative; display: block; margin: 0 0 5px; padding: 0 0 0 30px; font-size: 14px; cursor: pointer; }
+.theme-tanpafoto .tf-radio-item label::before { content: ''; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border: 1px solid #222; border-radius: 50%; background: transparent; }
+.theme-tanpafoto .tf-radio-item label::after { content: ''; position: absolute; left: 6px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background-color: #222; opacity: 0; visibility: hidden; }
+.theme-tanpafoto .tf-radio-item input:checked + label::after { opacity: 1; visibility: visible; }
+.theme-tanpafoto .tf-rsvp-submit {
+  display: block;
+  margin: 33px auto 0;
+  padding: 7px 26px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--tf-sage);
+  color: #fff;
+  text-transform: uppercase;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color .3s ease;
+}
+.theme-tanpafoto .tf-rsvp-submit:disabled { opacity: .65; cursor: default; }
+.theme-tanpafoto .tf-rsvp-error { margin: 10px 0 0; color: #c64141; text-align: center; }
+.theme-tanpafoto .tf-rsvp-thanks { margin: 20px 0 0; color: #222; text-align: center; font-style: italic; }
+
+.theme-tanpafoto .tf-wishes { width: 100%; margin: 50px auto 0; text-align: left; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-wishes { width: 66.6667%; } }
+.theme-tanpafoto .tf-wishes-title { margin: 0 0 30px; }
+.theme-tanpafoto .tf-wishes-scroll { max-height: 400px; padding: 12px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.theme-tanpafoto .tf-wishes-scroll::-webkit-scrollbar { width: 7px; }
+.theme-tanpafoto .tf-wishes-scroll::-webkit-scrollbar-track { background: #adca9b; }
+.theme-tanpafoto .tf-wishes-scroll::-webkit-scrollbar-thumb { background: var(--tf-sage); }
+.theme-tanpafoto .tf-wish { margin-bottom: 12px; }
+.theme-tanpafoto .tf-wish-bubble { position: relative; margin-bottom: 0; padding: 20px 18px; border-radius: 12px; background: var(--tf-sage); color: #fff; font-size: 14px; font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
+.theme-tanpafoto .tf-wish-bubble::before { content: '\201C'; }
+.theme-tanpafoto .tf-wish-bubble::after { content: '\201D'; }
+.theme-tanpafoto .tf-wish-pointer { width: 0; height: 0; margin: 0 0 5px 19px; border-left: 0 solid transparent; border-right: 20px solid transparent; border-top: 14px solid var(--tf-sage); }
+.theme-tanpafoto .tf-wish-name { margin: -4px 0 0; font-size: 14px; font-weight: 400; }
+.theme-tanpafoto .tf-wish-attend { font-size: 12px; }
+
+/* ---------------- Wedding Gift ---------------- */
+.theme-tanpafoto .s-gift { padding: 70px 0 !important; background: var(--tf-cream); }
+.theme-tanpafoto .tf-amplop { width: 100%; }
+.theme-tanpafoto .tf-gift-head { width: 100%; margin: 0 auto; }
+@media (min-width: 768px) { .theme-tanpafoto .tf-gift-head { width: 66.6667%; } }
+.theme-tanpafoto .tf-gift-head .tf-heading-title { margin: 0 0 50px; }
+.theme-tanpafoto .tf-gift-intro { margin: 0 0 30px; text-align: center; }
+.theme-tanpafoto .tf-cards { display: flex; flex-direction: column; align-items: stretch; gap: 24px; width: 100%; padding-bottom: 24px; }
+.theme-tanpafoto .tf-atm {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 30px 20px 25px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffbf9, #f7f7f7);
+  color: #333;
+  text-align: center;
+  box-shadow: 0 .2rem .5rem rgba(0, 0, 0, .05);
+  transition: transform .2s ease;
+}
+.theme-tanpafoto .tf-atm:hover { transform: translateY(-5px); }
+.theme-tanpafoto .tf-atm::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; background: rgba(200, 200, 200, .15); }
+.theme-tanpafoto .tf-atm-header { position: relative; margin-bottom: 10px; font-family: 'Work Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.theme-tanpafoto .tf-atm-body { margin-bottom: 14px; }
+.theme-tanpafoto .tf-rek-number { margin-bottom: 6px; font-family: 'Courier New', monospace; font-size: 18px; font-weight: 600; letter-spacing: 1.5px; }
+.theme-tanpafoto .tf-rek-name { font-size: 15px; }
+.theme-tanpafoto .tf-btn-salin {
+  position: relative;
+  z-index: 1;
+  width: 150px;
+  padding: 7px 12px 6px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--tf-sage);
+  color: #fff;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color .3s ease, opacity .2s ease;
+}
+.theme-tanpafoto .tf-btn-salin:hover { background: #5c6d5a; }
+
+/* ---------------- Footer ---------------- */
+.theme-tanpafoto .s-closing { background: var(--tf-cream); padding: 60px 0 20px !important; }
+.theme-tanpafoto .tf-footer { width: 100%; text-align: center; }
+.theme-tanpafoto .tf-footer .tf-heading-title { margin: 0; }
+.theme-tanpafoto .tf-footer-social { list-style: none; margin: 60px 0 0; padding: 0; }
+.theme-tanpafoto .tf-footer-social li { display: inline-block; margin: 0 5px; }
+.theme-tanpafoto .tf-footer-social a { display: inline-block; color: #000; line-height: 0; transition: color .4s ease; }
+.theme-tanpafoto .tf-footer-social a:hover { color: var(--tf-sage); }
+.theme-tanpafoto .tf-footer-copy { margin: 16px 0; font-size: 15px; }
+@media (min-width: 768px) { .theme-tanpafoto .s-closing { padding: 80px 0 20px !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-tanpafoto .tf-atm, .theme-tanpafoto .tf-btn-modal, .theme-tanpafoto .tf-btn-map { transition: none; }
+}
