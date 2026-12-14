@@ -32,7 +32,7 @@ const Music = forwardRef(function Music({ music, preset }, handle) {
     {music.showButton && <motion.button type="button" whileTap={{ scale: 0.9 }} onClick={() => (playing ? audio.current.pause() : play())}
       className="fixed z-30 grid place-items-center rounded-full shadow-lg" aria-label={playing ? 'Jeda musik' : 'Putar musik'}
       style={tanpafoto
-        ? { background: '#6b7d69', color: '#fff', width: 40, height: 40, borderRadius: 30, bottom: 70, [music.position === 'left' ? 'left' : 'right']: 30, opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none', transition: 'opacity .15s ease' }
+        ? { background: '#7b1e2b', color: '#fff', width: 40, height: 40, borderRadius: 30, bottom: 70, [music.position === 'left' ? 'left' : 'right']: 30, opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none', transition: 'opacity .15s ease' }
         : udb2
         ? { background: 'linear-gradient(135deg, #cdb87c 0%, #C2AB68 100%)', color: '#fff', width: 42, height: 43, borderRadius: 30, bottom: 20, [music.position === 'left' ? 'left' : 'right']: 20, opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none', transition: 'opacity .15s ease' }
         : { background: 'var(--primary)', color: 'var(--bg)', bottom: 'calc(76px + env(safe-area-inset-bottom))', width: 48, height: 48, [music.position === 'left' ? 'left' : 'right']: 14 }}>
