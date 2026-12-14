@@ -69,7 +69,6 @@ export function TanpafotoCouple({ section, guest }) {
         {textNodes(section.elements, guest, 'tf-heading-title tf-intro-title', 'tf-paragraph tf-intro-paragraph')}
         <div className="tf-couple">
           <Person person={d.groom} />
-          <div className="tf-dan" aria-hidden="true">&amp;</div>
           <Person person={d.bride} bride />
         </div>
       </div>
